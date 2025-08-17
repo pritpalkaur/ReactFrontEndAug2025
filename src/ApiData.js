@@ -28,8 +28,20 @@ const ApiData = () => {
     fetchData();
   }, []);
 
+  const handleShowAddForm = () => {
+  setFormData({ firstName: '', lastName: '', address: '' });
+  setIsAdding(true); // control visibility of the form
+  setIsEditing(false); // if you have editing mode, turn it off
+};  
   // Handle input change in form
   const handleInputChange = (e) => {
+    //alert(e.target.name)
+    //alert(e.target.value)
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+    const handleAddInputChange = (e) => {
+    // alert(e.target.name)
+    // alert(e.target.value)
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 // Add new person
@@ -37,7 +49,7 @@ const handleAdd = () => {
   axios.post('http://localhost:3001/person', formData)
     .then(res => {
       alert('Person added successfully!');
-      setIsAddting(false);
+      setIsAdding(false);
       fetchData(); // refresh data list
     })
     .catch(err => {
@@ -152,39 +164,38 @@ const handleAdd = () => {
             onChange={handleInputChange}
             placeholder="Address"
           /><br />
-          <button onClick={handleAdd}>Add</button>
           <button onClick={handleUpdate}>Update</button>
           <button onClick={() => setIsEditing(false)}>Cancel</button>
         </div>
       )}
 
        {/* { Add form} */}
-      {isAdding && (
-        <div style={{ border: '1px solid black', padding: '10px', marginTop: '20px' }}>
-          <h3>Add Person</h3>
-          <input
-            name="firstName"
-            value={formData.firstName}
-            onChange={handleInputChange}
-            placeholder="First Name"
-          /><br />
-          <input
-            name="lastName"
-            value={formData.lastName}
-            onChange={handleInputChange}
-            placeholder="Last Name"
-          /><br />
-          <input
-            name="address"
-            value={formData.address}
-            onChange={handleInputChange}
-            placeholder="Address"
-          /><br />
-          <button onClick={handleAdd}>Add</button>
-          <button onClick={handleUpdate}>Update</button>
-          <button onClick={() => setIsEditing(false)}>Cancel</button>
-        </div>
-      )} 
+     {isAdding && (
+  <div style={{ border: '1px solid black', padding: '10px', marginTop: '20px' }}>
+    <h3>Add Person</h3>
+    <input
+      name="firstName"
+      value={formData.firstName}
+      onChange={handleAddInputChange}
+      placeholder="First Name"
+    /><br />
+    <input
+      name="lastName"
+      value={formData.lastName}
+      onChange={handleAddInputChange}
+      placeholder="Last Name"
+    /><br />
+    <input
+      name="address"
+      value={formData.address}
+      onChange={handleAddInputChange}
+      placeholder="Address"
+    /><br />
+    <button onClick={handleAdd}>Add</button>
+    <button onClick={() => setIsAdding(false)}>Cancel</button>
+  </div>
+)}
+
     </div>
   );
 };
